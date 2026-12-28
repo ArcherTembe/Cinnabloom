@@ -47,7 +47,7 @@ section{padding-block:3rem}
 .price{font-weight:700;color:var(--cinnamon)}
 .purchase{display:flex;align-items:center;gap:.5rem;margin-top:.7rem}
 .quantity-control,.cart-quantity-control{display:flex;align-items:center;gap:.35rem;font-size:.875rem}
-.quantity-control input,.cart-quantity{width:4rem;min-height:2.5rem;padding:.35rem;border:1px solid #d6b8ad;border-radius:.5rem;background:#fff;color:var(--ink);text-align:center}
+.quantity-control input,.cart-quantity{width:4rem;min-height:2.5rem;padding:.35rem;border:1px solid #d6b8ad;border-radius:.5rem;background:#fff;color:var(--ink);text-align:center;font-size:16px}
 .add-to-cart,.remove-item{min-height:2.5rem;padding:.4rem .8rem;border:0;border-radius:.6rem;font-weight:700;cursor:pointer}
 .add-to-cart{flex:1;background:var(--cinnamon);color:#fff}
 .add-to-cart:hover{background:#843e20}
