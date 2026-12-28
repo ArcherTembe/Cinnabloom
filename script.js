@@ -31,6 +31,7 @@ const TRANSLATIONS = {
     previousPhoto: "Fotografia anterior",
     nextPhoto: "Fotografia seguinte",
     menuTitle: "Menu",
+    mostOrdered: "Mais pedidos",
     quantity: "Qtd.",
     add: "Adicionar",
     addToCart: name => `Adicionar ${name} ao carrinho`,
@@ -82,6 +83,7 @@ const TRANSLATIONS = {
     previousPhoto: "Previous photo",
     nextPhoto: "Next photo",
     menuTitle: "Menu",
+    mostOrdered: "Most ordered",
     quantity: "Qty",
     add: "Add",
     addToCart: name => `Add ${name} to cart`,
@@ -108,8 +110,8 @@ let currentLanguage = "pt";
 const MENU = [
   { name: { pt: "Canela e Açúcar", en: "Cinnamon & Sugar" }, description: { pt: "Rolo de canela com açúcar", en: "Cinnamon and sugar roll" }, price: 65, photo: "photos/canela-acucar.jpg" },
   { name: { pt: "Clássico", en: "Classic" }, description: { pt: "Rolo clássico de canela", en: "Soft classic cinnamon roll" }, price: 125, photo: "photos/classic.jpg" },
-  { name: { pt: "Oreo", en: "Oreo" }, description: { pt: "Rolo de canela com Oreo", en: "Cinnamon roll with Oreo" }, price: 135, photo: "photos/oreo.jpg" },
-  { name: { pt: "Nutella", en: "Nutella" }, description: { pt: "Rolo de canela com Nutella", en: "Cinnamon roll with Nutella" }, price: 185, photo: "photos/nutella.jpg" },
+  { name: { pt: "Oreo", en: "Oreo" }, description: { pt: "Rolo de canela com Oreo", en: "Cinnamon roll with Oreo" }, price: 135, photo: "photos/oreo.jpg", mostOrdered: true },
+  { name: { pt: "Nutella", en: "Nutella" }, description: { pt: "Rolo de canela com Nutella", en: "Cinnamon roll with Nutella" }, price: 185, photo: "photos/nutella.jpg", mostOrdered: true },
   { name: { pt: "Maçã", en: "Apple" }, description: { pt: "Rolo de canela com maçã", en: "Cinnamon roll with apple" }, price: 185, photo: "photos/apple.jpg" },
   { name: { pt: "Lotus", en: "Lotus" }, description: { pt: "Rolo de canela com Lotus", en: "Cinnamon roll with Lotus" }, price: 200, photo: "photos/lotus.jpg" }
 ];
@@ -131,6 +133,7 @@ function renderMenu() {
     const name = productName(product);
     return `
       <article class="item">
+        ${product.mostOrdered ? `<span class="popular-badge">${copy().mostOrdered}</span>` : ""}
         <div class="photo"><img src="${product.photo}" alt="${name}" loading="lazy"></div>
         <h3>${name}</h3>
         <p>${product.description[currentLanguage]}</p>

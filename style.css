@@ -41,7 +41,8 @@ section{padding-block:3rem}
 .carousel-previous{left:.8rem}
 .carousel-next{right:.8rem}
 .grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}
-.item{background:var(--card);border-radius:1.2rem;padding:.8rem}
+.item{position:relative;background:var(--card);border-radius:1.2rem;padding:.8rem}
+.popular-badge{position:absolute;top:.65rem;right:.65rem;z-index:2;max-width:calc(100% - 1rem);padding:.25rem .5rem;border-radius:99px;background:var(--cinnamon);box-shadow:0 .2rem .55rem rgb(74 35 23 / 18%);color:#fff;font-size:.7rem;font-weight:700;line-height:1.35;text-align:center}
 .item:nth-child(3) .photo img{object-position:center 35%}
 .item h3{margin:.8rem 0 .2rem}
 .price{font-weight:700;color:var(--cinnamon)}
@@ -108,6 +109,7 @@ footer{text-align:center}
   .hero .photo{max-width:22rem}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
   .item{padding:.4rem;border-radius:.8rem}
+  .popular-badge{top:.55rem;right:.55rem;padding:.2rem .4rem;font-size:.65rem}
   .item .photo{aspect-ratio:4/3;border-radius:.6rem}
   .item h3{font-size:.95rem;margin:.4rem 0 .1rem}
   .item p{font-size:.8rem}
