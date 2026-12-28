@@ -21,3 +21,21 @@ document.getElementById("list").innerHTML = MENU.map(m => `
   </article>`).join("");
 if (HERO_PHOTO) document.getElementById("heroPhoto").innerHTML = picture(HERO_PHOTO, "Cinnabloom cinnamon rolls");
 document.getElementById("whatsapp").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hi Cinnabloom! I would like to order:");
+
+const menuToggle = document.querySelector(".menu-toggle");
+const mainNav = document.getElementById("main-nav");
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-expanded", String(!isOpen));
+  menuToggle.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+  mainNav.classList.toggle("is-open", !isOpen);
+});
+
+mainNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open menu");
+    mainNav.classList.remove("is-open");
+  });
+});
