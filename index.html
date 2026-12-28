@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,44 +9,86 @@
 </head>
 <body>
 <header>
-  <a class="brand" href="#" aria-label="Cinnabloom home">
-    <img src="logo.png" alt="Cinnabloom - Rolled with Love">
+  <button class="cart-toggle" type="button" aria-label="Open shopping cart, empty">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"></path>
+      <circle cx="10" cy="20" r="1"></circle>
+      <circle cx="18" cy="20" r="1"></circle>
+    </svg>
+    <span id="cart-count" class="cart-count" aria-live="polite">0</span>
+  </button>
+  <a class="brand" href="#" aria-label="Página inicial da Cinnabloom" data-i18n-aria-label="brandHome">
+    <img src="logo.png" alt="Cinnabloom - Feito com amor" data-i18n-alt="logoAlt">
   </a>
   <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
     <span></span><span></span><span></span>
   </button>
-  <nav id="main-nav" aria-label="Main navigation">
-    <a href="#menu">Menu</a>
-    <span class="nav-soon" aria-label="Donuts coming soon">Donuts <small>Coming soon</small></span>
-    <a href="#order">Order</a>
+  <nav id="main-nav" aria-label="Navegação principal" data-i18n-aria-label="navLabel">
+    <a href="#menu" data-i18n="navMenu">Menu</a>
+    <span class="nav-soon" aria-label="Donuts, em breve" data-i18n-aria-label="navDonutsAria"><span data-i18n="navDonuts">Donuts</span> <small data-i18n="comingSoon">Em breve</small></span>
+    <a href="#order" data-open-cart data-i18n="navOrder">Encomendar</a>
+    <button class="language-toggle" type="button" aria-label="Mudar para inglês">EN</button>
   </nav>
 </header>
 
 <section class="hero">
   <div>
-    <h1>Cinnamon rolls, soft in the middle</h1>
-    <p>Write one or two sentences about your rolls and where you sell them.</p>
-    <a class="btn" href="#menu">See the menu</a>
+    <h1 data-i18n="heroTitle">Cinnamon rolls, macios no meio</h1>
+    <p data-i18n="heroDescription">Rolos artesanais, acabados de fazer e preparados com muito carinho.</p>
+    <a class="btn" href="#menu" data-i18n="seeMenu">Ver o menu</a>
   </div>
-  <div class="photo" id="heroPhoto">Your best photo here</div>
+  <div class="photo hero-carousel" id="heroPhoto" role="region" aria-label="Fotografias dos rolos Cinnabloom" aria-roledescription="carrossel" data-i18n-aria-label="carouselLabel" data-i18n-aria-roledescription="carouselRole">
+    <div class="carousel-track" id="carouselTrack">
+      <div class="carousel-slide" role="group" aria-roledescription="diapositivo" aria-label="1 de 3" data-i18n-aria-roledescription="slideRole">
+        <img src="photos/real-rolls-1.jpg" alt="Rolos acabados de cobrir com creme, incluindo um rolo de Oreo" data-carousel-image="0">
+      </div>
+      <div class="carousel-slide" role="group" aria-roledescription="diapositivo" aria-label="2 de 3" data-i18n-aria-roledescription="slideRole">
+        <img src="photos/real-rolls-2.jpg" alt="Rolos de canela com Oreo numa caixa" data-carousel-image="1">
+      </div>
+      <div class="carousel-slide" role="group" aria-roledescription="diapositivo" aria-label="3 de 3" data-i18n-aria-roledescription="slideRole">
+        <img src="photos/real-rolls-3.jpg" alt="Um rolo de canela acabado de fazer com cobertura" data-carousel-image="2">
+      </div>
+    </div>
+    <button class="carousel-arrow carousel-previous" type="button" aria-label="Fotografia anterior" data-i18n-aria-label="previousPhoto">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+    </button>
+    <button class="carousel-arrow carousel-next" type="button" aria-label="Fotografia seguinte" data-i18n-aria-label="nextPhoto">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+    </button>
+  </div>
 </section>
 
 <section id="menu">
-  <h2>Menu</h2>
+  <h2 data-i18n="menuTitle">Menu</h2>
   <div class="grid" id="list"></div>
 </section>
 
 <section id="donuts">
-  <div class="soon"><h2>Donuts, coming soon</h2><p>Follow us on Instagram to hear when they arrive.</p></div>
+  <div class="soon"><h2 data-i18n="donutsTitle">Donuts, em breve</h2><p data-i18n="donutsDescription">Siga-nos no Instagram para saber quando chegam.</p></div>
 </section>
 
-<section id="order">
-  <h2>Order</h2>
-  <p>Send us a message with the flavour, how many, and when you want them.</p>
-  <a class="btn" id="whatsapp">Order on WhatsApp</a>
-</section>
+<dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title">
+  <div class="cart-panel">
+    <div class="cart-panel-heading">
+      <div>
+        <h2 id="cart-title" data-i18n="cartTitle">O seu carrinho</h2>
+        <p data-i18n="cartSubtitle">Reveja os seus rolos antes de encomendar.</p>
+      </div>
+      <button class="cart-close" type="button" aria-label="Fechar carrinho" data-i18n-aria-label="closeCart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+      </button>
+    </div>
+    <p id="cart-empty" data-i18n="cartEmpty">O carrinho está vazio. Escolha algo delicioso no menu.</p>
+    <div id="cart-items"></div>
+    <div class="cart-checkout">
+      <p class="cart-total"><span data-i18n="total">Total</span><strong id="cart-total">0 MT</strong></p>
+      <p id="cart-status" class="cart-status" role="status" aria-live="polite"></p>
+      <a class="btn is-disabled" id="whatsapp" href="#" aria-disabled="true" data-i18n="sendOrder">Enviar encomenda pelo WhatsApp</a>
+    </div>
+  </div>
+</dialog>
 
-<footer><a href="https://www.instagram.com/cinnabloom.mz" target="_blank" rel="noopener">@cinnabloom.mz on Instagram</a></footer>
+<footer><a href="https://www.instagram.com/cinnabloom.mz" target="_blank" rel="noopener" data-i18n="instagram">Siga-nos no Instagram: @cinnabloom.mz</a></footer>
 
 <script src="script.js" defer></script>
 </body>
